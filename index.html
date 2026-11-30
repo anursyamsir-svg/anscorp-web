@@ -3,51 +3,510 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ANS Corporation</title>
-<meta name="description" content="Kumpulan aplikasi karya dr. Achmad Nursyamsir: MyDoctor dan Financial Freedom.">
-<meta name="theme-color" content="#4F46E5">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+<title>ANS Corporation · Aplikasi Cerdas untuk Dokter & Keuangan Keluarga</title>
+<meta name="description" content="ANS Corporation menghadirkan MyDoctor, asisten praktik dokter, dan Financial Freedom, pengelola keuangan keluarga. Gratis dicoba, langsung dari browser.">
+<meta name="theme-color" content="#1E6E40">
+<meta property="og:title" content="ANS Corporation">
+<meta property="og:description" content="MyDoctor untuk praktik dokter, Financial Freedom untuk keuangan keluarga. Langsung dari browser.">
+<meta property="og:url" content="https://www.anscorp.id/">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="https://www.anscorp.id/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,800;1,800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#0F172A;background:#F5F7FF;min-height:100vh}
-.hero{background:linear-gradient(135deg,#4F46E5,#2563EB,#06B6D4);color:#fff;padding:56px 22px 90px;text-align:center}
-.hero h1{margin:0;font-size:clamp(30px,7vw,46px);font-weight:800;letter-spacing:-.5px}
-.hero h1 span{color:#FFD166}
-.hero p{margin:10px auto 0;max-width:520px;opacity:.92;font-size:16px;line-height:1.5}
-.wrap{max-width:860px;margin:-56px auto 40px;padding:0 18px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-a.card{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:22px;padding:24px;box-shadow:0 10px 30px rgba(37,99,235,.12);transition:transform .15s,box-shadow .15s}
-a.card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(37,99,235,.2)}
-.ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:28px;margin-bottom:14px}
-.card h2{margin:0 0 6px;font-size:21px;font-weight:800}
-.card h2 i{font-weight:800}
-.card p{margin:0 0 16px;color:#475569;line-height:1.5;font-size:14.5px}
-.go{font-weight:600;font-size:14px}
-.md .ic{background:#EEF2FF}.md .go{color:#4F46E5}
-.ff .ic{background:#ECFDF5}.ff .go{color:#059669}
-footer{text-align:center;color:#64748B;font-size:13px;padding:0 18px 30px}
+:root{
+  --ink:#0B1030; --ink2:#334155; --mute:#64748B; --line:#E2E8F0; --bg:#F6FBF7;
+  --indigo:#4F46E5; --blue:#2563EB; --cyan:#06B6D4; --sun:#FFD166;
+  --g:#41B46F; --g2:#2E9A5A; --gd:#1E6E40; --gdd:#0F3D26; --gl:#E9F7EF; --paper:#F6FBF7;
+  --teal:#0E6E5C; --mint:#10B981; --gold:#F5C451;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+i.b{font-style:italic;font-weight:800}
+
+/* ---------- NAV ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .25s,box-shadow .25s}
+nav.solid{background:rgba(15,61,38,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:18px;letter-spacing:-.2px}
+.logo-mark{width:42px;height:42px;border-radius:50%;display:block;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 6px 16px rgba(0,0,0,.2)}
+.logo small{display:block;font-weight:500;font-size:11px;opacity:.7;letter-spacing:.6px;margin-top:-3px}
+.nav-links{display:flex;align-items:center;gap:26px;color:rgba(255,255,255,.85);font-weight:600;font-size:14.5px}
+.nav-links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-sun{background:#fff;color:var(--gd);box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.btn-green{background:var(--g);color:#fff;box-shadow:0 10px 26px rgba(65,180,111,.35)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn-ghost:hover{background:rgba(255,255,255,.18)}
+.btn-sm{padding:9px 16px;font-size:14px}
+@media(max-width:760px){.nav-links a:not(.btn){display:none}.slogan{margin:10px 0 0}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;background:radial-gradient(1000px 520px at 88% -5%,rgba(255,255,255,.22),transparent 60%),radial-gradient(800px 600px at -10% 40%,rgba(15,61,38,.55),transparent 60%),linear-gradient(155deg,#41B46F 0%,#2E9A5A 45%,#1E6E40 100%);color:#fff;padding:130px 0 120px;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 -1px 0;height:90px;background:var(--bg);clip-path:ellipse(75% 100% at 50% 100%)}
+.grid-bg{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.28) 2px,transparent 2.5px);background-size:26px 26px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%)}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:7px 14px 7px 8px;border-radius:999px;font-size:13px;font-weight:600}
+.pill b{background:#fff;color:var(--gd);border-radius:999px;padding:2px 9px;font-size:11.5px;letter-spacing:.4px}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:clamp(46px,7vw,84px);line-height:.95;letter-spacing:.5px;margin:22px 0 18px;text-shadow:0 6px 24px rgba(15,61,38,.25)}
+.hero h1 .hl{color:var(--gdd);background:#fff;padding:0 .18em;border-radius:12px;display:inline-block;transform:rotate(-2deg);text-shadow:none;margin-top:6px}
+.slogan{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:15px;background:var(--gdd);color:#fff;padding:6px 14px;border-radius:999px;margin-left:8px}
+.hero p.lead{font-size:clamp(16px,1.6vw,18.5px);color:rgba(255,255,255,.92);max-width:540px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.trust{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;color:rgba(255,255,255,.9);font-size:13.5px;font-weight:600}
+.trust span{display:flex;align-items:center;gap:7px}
+.trust svg{width:18px;height:18px;color:#fff}
+
+/* phones */
+.stage{position:relative;height:540px}
+.phone{position:absolute;width:250px;height:510px;border-radius:40px;background:#0F2A1C;padding:10px;box-shadow:0 40px 80px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.08)}
+.phone .scr{width:100%;height:100%;border-radius:31px;overflow:hidden;background:#F5F7FF;position:relative;color:var(--ink);text-align:left}
+.phone .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:80px;height:22px;background:#0F2A1C;border-radius:14px;z-index:3}
+.ph1{left:4%;top:20px;transform:rotate(-7deg);animation:float1 7s ease-in-out infinite}
+.ph2{right:2%;top:10px;transform:rotate(6deg);animation:float2 8s ease-in-out infinite}
+@keyframes float1{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(-7deg) translateY(-14px)}}
+@keyframes float2{0%,100%{transform:rotate(6deg) translateY(-6px)}50%{transform:rotate(6deg) translateY(10px)}}
+.badge-f{position:absolute;z-index:4;background:#fff;color:var(--ink);border-radius:16px;padding:10px 14px;box-shadow:0 18px 40px rgba(0,0,0,.25);font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:10px;text-align:left;white-space:nowrap}
+.badge-f .d{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px}
+.badge-f small{display:block;font-weight:500;color:var(--mute);font-size:11px}
+.bf1{left:-2%;bottom:60px;animation:float2 6s ease-in-out infinite}
+.bf2{right:-3%;top:200px;animation:float1 6.5s ease-in-out infinite}
+
+/* mini app UI: MyDoctor */
+.md-top{background:linear-gradient(135deg,#4F46E5,#2563EB,#06B6D4);color:#fff;padding:40px 16px 22px;border-radius:0 0 22px 22px}
+.md-top .t{font-size:10px;font-weight:700;background:rgba(255,255,255,.18);display:inline-block;padding:3px 9px;border-radius:999px}
+.md-top .t em{color:var(--sun)}
+.md-top h4{font-size:15px;margin-top:8px;line-height:1.2}
+.md-top p{font-size:10px;opacity:.85}
+.md-body{padding:12px}
+.srch{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:10px;color:var(--mute)}
+.chips{display:flex;gap:5px;margin:9px 0}
+.chips span{font-size:9px;padding:4px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600}
+.chips span.on{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.li{background:#fff;border-radius:12px;padding:9px 11px;margin-bottom:6px;font-size:10.5px;font-weight:700;box-shadow:0 2px 6px rgba(15,23,42,.05)}
+.li small{display:block;color:var(--indigo);font-size:8.5px;font-weight:700;margin-bottom:2px}
+.rx{background:#fff;border-radius:12px;padding:10px;border-left:4px solid #0D9488;margin-top:4px;font-size:9.5px}
+.rx b{color:#0D9488;font-size:13px}
+.tabbar{position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px 14px;font-size:8px;font-weight:700;color:var(--mute)}
+.tabbar span{display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabbar i{width:16px;height:16px;border-radius:5px;background:#E2E8F0;display:block}
+.tabbar span.on{color:var(--indigo)} .tabbar span.on i{background:var(--indigo)}
+
+/* mini app UI: Financial Freedom */
+.ff-scr{background:#F3F8F6}
+.ff-top{background:linear-gradient(150deg,#0E6E5C,#0A4F43);color:#fff;padding:40px 16px 18px}
+.ff-top .t{font-size:10px;font-weight:700}
+.ff-top .t em{color:var(--gold);font-style:italic}
+.ff-top .k{font-size:9.5px;opacity:.75;margin-top:10px}
+.ff-top .v{font-size:21px;font-weight:800;letter-spacing:-.5px}
+.ff-top .r{display:flex;gap:6px;margin-top:10px}
+.ff-top .r div{flex:1;background:rgba(255,255,255,.12);border-radius:10px;padding:6px 8px;font-size:8.5px}
+.ff-top .r b{display:block;font-size:11px}
+.ff-body{padding:12px}
+.ff-card{background:#fff;border-radius:14px;padding:11px;margin-bottom:8px;box-shadow:0 2px 6px rgba(15,23,42,.05)}
+.ff-card h5{font-size:10px;margin-bottom:8px}
+.bars{display:flex;align-items:flex-end;gap:7px;height:62px}
+.bars div{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#10B981,#0E6E5C)}
+.bars div:nth-child(odd){background:linear-gradient(180deg,#F5C451,#E0A21B)}
+.alloc{display:flex;align-items:center;gap:8px;font-size:9.5px;font-weight:600;margin-bottom:6px}
+.alloc em{font-style:normal;width:18px;height:18px;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:9px;font-weight:800}
+.alloc .bar{flex:1;height:6px;border-radius:9px;background:#E7EFEC;overflow:hidden}
+.alloc .bar span{display:block;height:100%;border-radius:9px}
+
+@media(max-width:980px){
+  .hero-in{grid-template-columns:1fr;text-align:center}
+  .hero p.lead{margin:0 auto}
+  .cta-row,.trust{justify-content:center}
+  .stage{height:470px;max-width:460px;margin:10px auto 0;width:100%}
+  .phone{width:210px;height:430px;border-radius:34px}
+  .phone .scr{border-radius:26px}
+}
+@media(max-width:480px){
+  .hero{padding:110px 0 100px}
+  .stage{height:400px}
+  .phone{width:180px;height:370px;padding:8px}
+  .ph1{left:0} .ph2{right:0}
+  .ff-top .v{font-size:17px;white-space:nowrap}
+  .md-top h4{font-size:13px}
+  .bf2{display:none}
+  .bf1{left:50%;transform:translateX(-50%);bottom:-6px;animation:none}
+}
+
+/* ---------- STATS ---------- */
+.stats{margin-top:-30px;position:relative;z-index:5}
+.stats-in{background:#fff;border-radius:24px;box-shadow:0 24px 60px rgba(15,61,38,.14);display:grid;grid-template-columns:repeat(4,1fr);padding:26px 10px}
+.stat{text-align:center;padding:6px 10px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;font-size:clamp(34px,4.2vw,48px);line-height:1.05;background:linear-gradient(90deg,var(--g),var(--gd));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:13.5px;color:var(--mute);font-weight:600}
+@media(max-width:760px){.stats-in{grid-template-columns:repeat(2,1fr);row-gap:18px}.stat:nth-child(2){border-right:0}}
+
+/* ---------- SECTIONS ---------- */
+section{padding:96px 0}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 54px}
+.sec-head h2{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:clamp(36px,5vw,56px);line-height:1;letter-spacing:.3px;color:var(--gdd);margin:14px 0 12px}
+.sec-head p{color:var(--ink2);font-size:17px}
+
+/* product block */
+.prod{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.prod + .prod{margin-top:110px}
+.prod.rev .prod-vis{order:2}
+.prod-vis{position:relative;border-radius:32px;padding:44px 30px;min-height:440px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.prod-vis.md{background:linear-gradient(135deg,#4F46E5,#2563EB 55%,#06B6D4)}
+.prod-vis.ff{background:linear-gradient(135deg,#0A4F43,#0E6E5C 55%,#10B981)}
+.prod-vis::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.08);top:-140px;right:-120px}
+.prod-vis::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.07);bottom:-100px;left:-70px}
+.prod-vis .phone{position:relative;transform:none;animation:none;width:240px;height:490px;z-index:2}
+.tag-float{position:absolute;z-index:3;background:#fff;border-radius:14px;padding:9px 13px;font-size:12.5px;font-weight:700;box-shadow:0 14px 30px rgba(0,0,0,.2);display:flex;align-items:center;gap:8px}
+.tag-float .d{font-size:16px}
+.tf1{top:40px;left:24px} .tf2{bottom:60px;right:22px} .tf3{bottom:120px;left:18px}
+.prod-txt .app-name{display:flex;align-items:center;gap:14px;margin:14px 0 14px}
+.app-ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:28px;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.md-ic{background:linear-gradient(135deg,#4F46E5,#06B6D4)}
+.ff-ic{background:linear-gradient(135deg,#0E6E5C,#10B981)}
+.app-name h3{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-1px;line-height:1}
+.app-name h3 span{font-size:15px;font-weight:700;color:var(--mute);letter-spacing:0;display:block;margin-top:5px}
+.prod-txt > p{color:var(--ink2);font-size:16.5px;margin-bottom:24px}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 15px;display:flex;gap:11px;align-items:flex-start;transition:transform .15s,box-shadow .15s}
+.feat:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(30,41,99,.08)}
+.feat .fi{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:17px}
+.feat b{display:block;font-size:14.5px;line-height:1.25}
+.feat small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4;margin-top:3px}
+.md-feat .fi{background:#EEF2FF} .ff-feat .fi{background:#E7F6F0}
+.btn-md{background:linear-gradient(135deg,#4F46E5,#2563EB);color:#fff;box-shadow:0 12px 26px rgba(79,70,229,.32)}
+.btn-ff{background:linear-gradient(135deg,#0E6E5C,#0FA37F);color:#fff;box-shadow:0 12px 26px rgba(14,110,92,.3)}
+.btn-line{border:1.5px solid var(--line);color:var(--ink);background:#fff}
+@media(max-width:900px){
+  .prod{grid-template-columns:1fr;gap:34px}
+  .prod.rev .prod-vis{order:0}
+  .prod-vis{min-height:380px;padding:30px 20px}
+  .prod-vis .phone{width:210px;height:430px}
+}
+@media(max-width:520px){.feats{grid-template-columns:1fr}.tf3{display:none}}
+
+/* why */
+.why{background:#fff;position:relative}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.why-card{border-radius:22px;padding:28px;background:var(--gl);border:1px solid var(--line);position:relative;overflow:hidden}
+.why-card .wi{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;margin-bottom:16px;background:#fff;box-shadow:0 8px 18px rgba(30,41,99,.08)}
+.why-card h4{font-size:19px;font-weight:800;margin-bottom:8px;letter-spacing:-.3px}
+.why-card p{color:var(--ink2);font-size:15px}
+@media(max-width:900px){.why-grid{grid-template-columns:1fr}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{background:#fff;border-radius:22px;padding:30px 26px;box-shadow:0 14px 34px rgba(30,41,99,.07);position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:26px;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;font-weight:800;font-size:18px;display:grid;place-items:center;box-shadow:0 10px 20px rgba(65,180,111,.35)}
+.step h4{font-size:18px;font-weight:800;margin:14px 0 8px}
+.step p{color:var(--ink2);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:1fr;row-gap:34px}}
+
+/* founder */
+.founder{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;background:linear-gradient(135deg,#0F3D26,#1E6E40);color:#fff;border-radius:30px;padding:46px;position:relative;overflow:hidden}
+.founder::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(65,180,111,.55),transparent 70%);right:-120px;top:-140px}
+.avatar{width:128px;height:128px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:44px;font-weight:800;color:var(--ink);overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.3);position:relative;z-index:2}
+.founder-txt{position:relative;z-index:2}
+.founder-txt q{display:block;font-size:clamp(18px,2.2vw,23px);font-weight:600;line-height:1.45;quotes:"“" "”"}
+.founder-txt .who{margin-top:16px;font-weight:800;font-size:16px}
+.founder-txt .who span{display:block;font-weight:500;opacity:.7;font-size:14px}
+@media(max-width:700px){.founder{grid-template-columns:1fr;text-align:center;padding:34px 24px}.avatar{margin:0 auto}}
+
+/* final cta */
+.final{background:radial-gradient(rgba(255,255,255,.22) 2px,transparent 2.5px) 0 0/26px 26px,linear-gradient(135deg,#41B46F,#2E9A5A 50%,#1E6E40);color:#fff;border-radius:34px;padding:64px 30px;text-align:center;position:relative;overflow:hidden}
+.final h2{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:clamp(38px,5.4vw,62px);letter-spacing:.3px;line-height:1;max-width:720px;margin:0 auto 14px}
+.final p{opacity:.9;font-size:17px;max-width:560px;margin:0 auto 28px}
+.final .cta-row{justify-content:center}
+.btn-white{background:#fff;color:var(--gd);box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.tip{display:inline-flex;align-items:center;gap:8px;margin-top:26px;background:rgba(255,255,255,.14);border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:600}
+
+footer{padding:50px 0 40px;color:var(--mute);font-size:14px}
+.foot-in{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:28px}
+.foot-in .logo{color:var(--gdd)}
+.foot-in .logo small{opacity:.6}
+.foot-links{display:flex;gap:22px;font-weight:600}
+.foot-links a:hover{color:var(--ink)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#" class="logo"><img class="logo-mark" src="logo.png" alt="Logo ANS Corporation"><span>ANS Corporation<small>BE SMART · BE DIFFERENT</small></span></a>
+    <div class="nav-links">
+      <a href="#produk">Produk</a>
+      <a href="#keunggulan">Keunggulan</a>
+      <a href="#mulai">Cara Mulai</a>
+      <a href="#produk" class="btn btn-sun btn-sm">Coba Gratis</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
 <header class="hero">
-  <h1>ANS <span>Corporation</span></h1>
-  <p>Aplikasi praktis untuk praktik dokter dan keuangan pribadi, oleh dr. Achmad Nursyamsir, M.Biomed.</p>
+  <div class="grid-bg"></div>
+  <div class="wrap hero-in">
+    <div>
+      <span class="pill"><b>BARU</b> Dua aplikasi, satu alamat: anscorp.id</span><span class="slogan">Be Smart · Be Different</span>
+      <h1>Kerja lebih ringan,<br>hidup lebih <span class="hl">tertata!</span></h1>
+      <p class="lead">ANS Corporation menghadirkan aplikasi praktis untuk kebutuhan harian: <b>MyDoctor</b> untuk praktik dokter, dan <b>Financial Freedom</b> untuk keuangan keluarga. Langsung dari browser, tanpa instal.</p>
+      <div class="cta-row">
+        <a href="/my-doctor/" class="btn btn-sun">🩺 Buka MyDoctor</a>
+        <a href="/financial-freedom/" class="btn btn-ghost">💰 Buka Financial Freedom</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Akun diverifikasi admin</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg>Nyaman di HP & laptop</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Tanpa unduh aplikasi</span>
+      </div>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <!-- MyDoctor phone -->
+      <div class="phone ph1"><div class="notch"></div><div class="scr">
+        <div class="md-top">
+          <span class="t"><i class="b">MyDoctor</i> <em>by ANS</em></span>
+          <h4>Halo, Dokter 👋</h4><p>Asisten praktik di genggaman</p>
+        </div>
+        <div class="md-body">
+          <div class="srch">🔍 Cari penyakit, gejala, obat…</div>
+          <div class="chips"><span class="on">Semua</span><span>Kardio</span><span>Respi</span></div>
+          <div class="li"><small>KARDIOVASKULAR</small>Angina Pectoris Stabil</div>
+          <div class="li"><small>RESPIROLOGI</small>Pneumonia Komunitas</div>
+          <div class="rx"><b>R/</b> Paracetamol 120 mg/5 ml<br>3 dd cth 1 · dosis sesuai BB</div>
+        </div>
+        <div class="tabbar"><span class="on"><i></i>Penyakit</span><span><i></i>Guideline</span><span><i></i>Dosis</span><span><i></i>Resep</span></div>
+      </div></div>
+
+      <!-- Financial Freedom phone -->
+      <div class="phone ph2"><div class="notch"></div><div class="scr ff-scr">
+        <div class="ff-top">
+          <div class="t">Financial Freedom <em>by ANS</em></div>
+          <div class="k">Saldo akhir bulan ini</div>
+          <div class="v">Rp 8.700.000</div>
+          <div class="r"><div>Pemasukan<b>+ 14,2 jt</b></div><div>Pengeluaran<b>− 5,5 jt</b></div></div>
+        </div>
+        <div class="ff-body">
+          <div class="ff-card"><h5>Tren 6 bulan</h5>
+            <div class="bars"><div style="height:55%"></div><div style="height:40%"></div><div style="height:70%"></div><div style="height:48%"></div><div style="height:85%"></div><div style="height:60%"></div></div>
+          </div>
+          <div class="ff-card"><h5>Alokasi</h5>
+            <div class="alloc"><em style="background:#4F46E5">A</em>Belanja<div class="bar"><span style="width:62%;background:#4F46E5"></span></div></div>
+            <div class="alloc"><em style="background:#0E6E5C">E</em>Investasi<div class="bar"><span style="width:45%;background:#0E6E5C"></span></div></div>
+            <div class="alloc"><em style="background:#E0A21B">F</em>Dana Darurat<div class="bar"><span style="width:30%;background:#E0A21B"></span></div></div>
+          </div>
+        </div>
+      </div></div>
+
+      <div class="badge-f bf1"><span class="d" style="background:#E7F6F0">📄</span><span>Resep PDF siap kirim<small>Langsung ke WhatsApp pasien</small></span></div>
+      <div class="badge-f bf2"><span class="d" style="background:#FFF4D6">📈</span><span>Rekap otomatis<small>Ekspor Excel & PDF</small></span></div>
+    </div>
+  </div>
 </header>
-<main class="wrap">
-  <a class="card md" href="/my-doctor/">
-    <div class="ic">🩺</div>
-    <h2><i>MyDoctor</i> by ANS</h2>
-    <p>Asisten praktik dokter: penyakit, guideline, dosis anak, buat resep PDF, dan riwayat resep.</p>
-    <span class="go">Buka aplikasi →</span>
-  </a>
-  <a class="card ff" href="/financial-freedom/">
-    <div class="ic">💰</div>
-    <h2>Financial Freedom</h2>
-    <p>Pencatatan dan pengelolaan keuangan pribadi yang rapi dan mudah dipantau.</p>
-    <span class="go">Buka aplikasi →</span>
-  </a>
-</main>
-<footer>© 2026 ANS Corporation · anscorp.id</footer>
+
+<!-- STATS -->
+<div class="wrap stats">
+  <div class="stats-in rv">
+    <div class="stat"><b>500+</b><span>Rangkuman penyakit</span></div>
+    <div class="stat"><b>90+</b><span>Obat dosis anak</span></div>
+    <div class="stat"><b>2</b><span>Aplikasi dalam 1 alamat</span></div>
+    <div class="stat"><b>24/7</b><span>Bisa diakses kapan saja</span></div>
+  </div>
+</div>
+
+<!-- PRODUK -->
+<section id="produk">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow" style="background:var(--gl);color:var(--gd)">Produk Kami</span>
+      <h2>Dibuat oleh praktisi,<br>untuk kebutuhan nyata</h2>
+      <p>Setiap fitur lahir dari pengalaman sehari-hari: di ruang praktik dan di meja makan keluarga.</p>
+    </div>
+
+    <!-- MyDoctor -->
+    <div class="prod">
+      <div class="prod-vis md rv">
+        <div class="tag-float tf1"><span class="d">🧒</span>Dosis anak dari BB</div>
+        <div class="phone"><div class="notch"></div><div class="scr">
+          <div class="md-top">
+            <span class="t"><i class="b">MyDoctor</i> <em>by ANS</em></span>
+            <h4>Buat Resep</h4><p>Pasien: An. Rafa · 14 kg</p>
+          </div>
+          <div class="md-body">
+            <div class="rx"><b>R/</b> Amoxicillin syr 125 mg/5 ml<br>3 dd cth 1 ½ · 5 hari</div>
+            <div class="rx" style="margin-top:8px"><b>R/</b> Paracetamol syr 120 mg/5 ml<br>prn 3 dd cth 1 ½</div>
+            <div class="li" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">QR tanda tangan KKI <span style="font-size:16px">▦</span></div>
+            <div style="display:flex;gap:6px;margin-top:6px">
+              <div class="li" style="flex:1;text-align:center;background:#0D9488;color:#fff">Simpan PDF</div>
+              <div class="li" style="flex:1;text-align:center;background:#25D366;color:#fff">Kirim WA</div>
+            </div>
+          </div>
+          <div class="tabbar"><span><i></i>Penyakit</span><span><i></i>Guideline</span><span><i></i>Dosis</span><span class="on"><i></i>Resep</span></div>
+        </div></div>
+        <div class="tag-float tf2"><span class="d">✅</span>QR verifikasi KKI</div>
+        <div class="tag-float tf3"><span class="d">💬</span>Kirim via WA</div>
+      </div>
+
+      <div class="prod-txt rv">
+        <span class="eyebrow" style="background:#EEF2FF;color:var(--indigo)">Untuk Dokter</span>
+        <div class="app-name"><div class="app-ic md-ic">🩺</div><h3><i class="b">MyDoctor</i><span>Asisten dokter dalam genggaman</span></h3></div>
+        <p>Rangkuman penyakit, guideline klinis, kalkulator dosis anak, sampai resep elektronik ber-QR, semuanya dalam satu aplikasi yang cepat dibuka di sela-sela praktik.</p>
+        <div class="feats">
+          <div class="feat md-feat"><span class="fi">📚</span><div><b>Rangkuman penyakit</b><small>Cari cepat berdasarkan penyakit, gejala, atau obat</small></div></div>
+          <div class="feat md-feat"><span class="fi">🫀</span><div><b>Guideline & alur</b><small>Flowchart ACLS dan jadwal imunisasi IDAI</small></div></div>
+          <div class="feat md-feat"><span class="fi">🧒</span><div><b>Dosis anak</b><small>Dihitung otomatis dari berat badan, termasuk puyer</small></div></div>
+          <div class="feat md-feat"><span class="fi">📄</span><div><b>Resep PDF + QR KKI</b><small>Kirim ke WhatsApp atau email pasien</small></div></div>
+          <div class="feat md-feat"><span class="fi">🕘</span><div><b>Riwayat resep</b><small>Tersimpan rapi per akun dokter</small></div></div>
+          <div class="feat md-feat"><span class="fi">🔐</span><div><b>Akun terverifikasi</b><small>Resep sesuai identitas & SIP Anda</small></div></div>
+        </div>
+        <div class="cta-row">
+          <a href="/my-doctor/" class="btn btn-md">Buka MyDoctor →</a>
+          <a href="/my-doctor/" class="btn btn-line">Daftar sebagai dokter</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Financial Freedom -->
+    <div class="prod rev">
+      <div class="prod-vis ff rv">
+        <div class="tag-float tf1"><span class="d">🎯</span>Rencana & target</div>
+        <div class="phone"><div class="notch"></div><div class="scr ff-scr">
+          <div class="ff-top">
+            <div class="t">Financial Freedom <em>by ANS</em></div>
+            <div class="k">Rencana: Dana Pendidikan</div>
+            <div class="v">62% tercapai</div>
+            <div style="height:7px;background:rgba(255,255,255,.18);border-radius:9px;margin-top:8px;overflow:hidden"><div style="width:62%;height:100%;background:var(--gold);border-radius:9px"></div></div>
+          </div>
+          <div class="ff-body">
+            <div class="ff-card"><h5>Saldo rekening vs catatan</h5>
+              <div class="alloc">🏦 Rekening<div class="bar"><span style="width:88%;background:#0E6E5C"></span></div></div>
+              <div class="alloc">📒 Catatan<div class="bar"><span style="width:88%;background:#F5C451"></span></div></div>
+              <div style="font-size:9.5px;font-weight:700;color:#0E6E5C;margin-top:4px">✔ Cocok, selisih Rp 0</div>
+            </div>
+            <div class="ff-card"><h5>Aset</h5>
+              <div class="alloc">🥇 Emas<div class="bar"><span style="width:55%;background:#E0A21B"></span></div></div>
+              <div class="alloc">📊 Reksa dana<div class="bar"><span style="width:38%;background:#10B981"></span></div></div>
+            </div>
+          </div>
+        </div></div>
+        <div class="tag-float tf2"><span class="d">📥</span>Ekspor Excel & PDF</div>
+        <div class="tag-float tf3"><span class="d">🔒</span>Data pribadi terpisah</div>
+      </div>
+
+      <div class="prod-txt rv">
+        <span class="eyebrow" style="background:#E7F6F0;color:var(--teal)">Untuk Keluarga</span>
+        <div class="app-name"><div class="app-ic ff-ic">💰</div><h3>Financial Freedom<span>Kelola uang, raih kebebasan finansial</span></h3></div>
+        <p>Catat pemasukan dan pengeluaran dengan pola alokasi yang jelas, pantau saldo setiap rekening, dan wujudkan rencana besar keluarga selangkah demi selangkah.</p>
+        <div class="feats">
+          <div class="feat ff-feat"><span class="fi">🧾</span><div><b>Catat transaksi</b><small>Pemasukan & pengeluaran per bulan, cepat dan rapi</small></div></div>
+          <div class="feat ff-feat"><span class="fi">🗂️</span><div><b>Alokasi A–G</b><small>Belanja, cicilan, keluarga, investasi, dana darurat</small></div></div>
+          <div class="feat ff-feat"><span class="fi">🏦</span><div><b>Cek saldo rekening</b><small>Bandingkan saldo bank dengan catatan, langsung terlihat selisihnya</small></div></div>
+          <div class="feat ff-feat"><span class="fi">🎯</span><div><b>Rencana keuangan</b><small>Target, daftar kebutuhan, dan progres terkumpul</small></div></div>
+          <div class="feat ff-feat"><span class="fi">🥇</span><div><b>Catatan aset</b><small>Emas, saham, reksa dana, properti, dan lainnya</small></div></div>
+          <div class="feat ff-feat"><span class="fi">📥</span><div><b>Ekspor rekap</b><small>Laporan bulanan dalam Excel atau PDF</small></div></div>
+        </div>
+        <div class="cta-row">
+          <a href="/financial-freedom/" class="btn btn-ff">Buka Financial Freedom →</a>
+          <a href="/financial-freedom/" class="btn btn-line">Buat akun</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEUNGGULAN -->
+<section id="keunggulan" class="why">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow" style="background:var(--gl);color:var(--gd)">Kenapa ANS</span>
+      <h2>Sederhana dipakai,<br>serius menjaga</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card rv"><div class="wi">⚡</div><h4>Langsung pakai</h4><p>Tidak perlu unduh dari Play Store atau App Store. Buka anscorp.id, masuk, dan mulai bekerja dalam hitungan detik.</p></div>
+      <div class="why-card rv"><div class="wi">🛡️</div><h4>Akses terkendali</h4><p>Setiap akun baru diperiksa dan disetujui admin. Login dengan email dan password, sesi aman tersimpan di perangkat Anda.</p></div>
+      <div class="why-card rv"><div class="wi">☁️</div><h4>Tersimpan di Google</h4><p>Data disimpan di infrastruktur Google Drive & Sheets yang andal, sehingga riwayat Anda tetap ada saat berganti perangkat.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CARA MULAI -->
+<section id="mulai">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow" style="background:var(--gl);color:var(--gd)">Cara Mulai</span>
+      <h2>Tiga langkah, langsung jalan!</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h4>Pilih aplikasi</h4><p>Klik <b>MyDoctor</b> atau <b>Financial Freedom</b> di halaman ini, lalu pilih <b>Daftar</b>.</p></div>
+      <div class="step rv"><h4>Tunggu persetujuan</h4><p>Admin memeriksa pendaftaran Anda. Anda akan menerima email begitu akun aktif.</p></div>
+      <div class="step rv"><h4>Masuk & gunakan</h4><p>Login dengan email dan password. Tambahkan ke layar utama HP agar terasa seperti aplikasi.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="founder rv">
+      <div class="avatar"><img src="logo.png" alt="Logo ANS Corporation" style="width:100%;height:100%;display:block"></div>
+      <div class="founder-txt">
+        <q>Saya membuat aplikasi-aplikasi ini karena saya sendiri membutuhkannya: ingin praktik lebih cepat dan keuangan keluarga lebih tertata. Semoga bermanfaat juga untuk Anda.</q>
+        <div class="who">dr. Achmad Nursyamsir, M.Biomed<span>Pendiri ANS Corporation · Dokter Umum</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final rv">
+      <h2>Siap bekerja lebih cerdas mulai hari ini?</h2>
+      <p>Pilih aplikasi yang Anda butuhkan. Pendaftaran gratis.</p>
+      <div class="cta-row">
+        <a href="/my-doctor/" class="btn btn-white">🩺 MyDoctor</a>
+        <a href="/financial-freedom/" class="btn btn-ghost">💰 Financial Freedom</a>
+      </div>
+      <div class="tip">📱 Tips: buka di HP → Bagikan → <b>Tambahkan ke Layar Utama</b></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <a href="#" class="logo"><img class="logo-mark" src="logo.png" alt="Logo ANS Corporation"><span>ANS Corporation<small>BE SMART · BE DIFFERENT</small></span></a>
+    <div class="foot-links">
+      <a href="/my-doctor/">MyDoctor</a>
+      <a href="/financial-freedom/">Financial Freedom</a>
+      <a href="mailto:a.nursyamsir@gmail.com">Kontak</a>
+    </div>
+    <div>© <span id="yr">2026</span> ANS Corporation</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  function onS(){nav.classList.toggle('solid',window.scrollY>30)}
+  window.addEventListener('scroll',onS,{passive:true});onS();
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
 </body>
 </html>
